@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f8f5">
+  <meta name="description" content="Track product expiry dates, reduce waste, and get timely reminders with ExpiryAlert.">
+  <title>ExpiryAlert — Never Miss an Expiry Date Again</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth-shell" id="authShell" hidden>
+    <a class="brand auth-brand" href="#" aria-label="ExpiryAlert home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M16 3.5c-1.6 3.7-8.8 9.4-8.8 16.2A8.8 8.8 0 0 0 16 28.5a8.8 8.8 0 0 0 8.8-8.8C24.8 12.9 17.6 7.2 16 3.5Z"/><path d="M11.5 20.5c.3 2 1.8 3.3 3.8 3.6"/></svg>
+      </span>
+      <span class="brand-copy"><strong>Expiry<span>Alert</span></strong><small>SMART EXPIRY TRACKER</small></span>
+    </a>
+    <div class="auth-layout">
+      <section class="auth-story">
+        <span class="auth-story-kicker">A FRESHER WAY TO KEEP TRACK</span>
+        <h1>Make every item<br>count<span class="title-period">.</span></h1>
+        <p>One calm place to keep an eye on expiry dates, cut down on waste, and feel good about what's in your home.</p>
+        <div class="auth-story-points">
+          <div><span>✓</span> Your products, organized your way</div>
+          <div><span>◷</span> Thoughtful reminders when it matters</div>
+          <div><span>✳</span> A little less waste, every day</div>
+        </div>
+        <div class="auth-story-note">Your list is stored in this browser and kept separate for each account.</div>
+      </section>
+      <section class="auth-card" id="loginPanel">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2>Sign in to your account</h2>
+        <p class="auth-subtitle">Pick up right where you left off.</p>
+        <form id="loginForm" novalidate>
+          <label class="auth-field">Email address
+            <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <small class="auth-error" id="loginEmailError"></small>
+          </label>
+          <label class="auth-field">Password
+            <span class="auth-password-wrap"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" class="password-toggle" data-toggle-password="loginPassword">Show</button></span>
+            <small class="auth-error" id="loginPasswordError"></small>
+          </label>
+          <div class="auth-form-options"><label class="remember-option"><input id="rememberMe" type="checkbox"><span>Remember me</span></label></div>
+          <div class="auth-message" id="loginMessage" role="status" aria-live="polite"></div>
+          <button type="submit" class="button button-primary auth-submit">Sign in <span>→</span></button>
+        </form>
+        <p class="auth-switch">New to ExpiryAlert? <button type="button" data-auth-view="register">Create an account</button></p>
+        <p class="auth-demo-note">Demo only: account credentials are stored in this browser, not on a server.</p>
+      </section>
+      <section class="auth-card" id="registerPanel" hidden>
+        <p class="eyebrow">START YOUR FRESHER ROUTINE</p>
+        <h2>Create your account</h2>
+        <p class="auth-subtitle">A few details and you're ready to go.</p>
+        <form id="registerForm" novalidate>
+          <label class="auth-field">Full name
+            <input id="registerName" type="text" autocomplete="name" maxlength="80" placeholder="e.g. Aarthi B" required>
+            <small class="auth-error" id="registerNameError"></small>
+          </label>
+          <label class="auth-field">Email address
+            <input id="registerEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <small class="auth-error" id="registerEmailError"></small>
+          </label>
+          <label class="auth-field">Password
+            <span class="auth-password-wrap"><input id="registerPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters" required><button type="button" class="password-toggle" data-toggle-password="registerPassword">Show</button></span>
+            <small class="auth-error" id="registerPasswordError"></small>
+          </label>
+          <label class="auth-field">Confirm password
+            <span class="auth-password-wrap"><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter your password again" required><button type="button" class="password-toggle" data-toggle-password="confirmPassword">Show</button></span>
+            <small class="auth-error" id="confirmPasswordError"></small>
+          </label>
+          <div class="auth-message" id="registerMessage" role="status" aria-live="polite"></div>
+          <button type="submit" class="button button-primary auth-submit">Create account <span>→</span></button>
+        </form>
+        <p class="auth-switch">Already have an account? <button type="button" data-auth-view="login">Sign in</button></p>
+        <p class="auth-demo-note">Demo only: this is not production-secure authentication.</p>
+      </section>
+    </div>
+    <footer class="auth-footer">ExpiryAlert <span>·</span> Never Miss an Expiry Date Again.</footer>
+  </main>
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-nav="dashboard" aria-label="ExpiryAlert dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 3.5c-1.6 3.7-8.8 9.4-8.8 16.2A8.8 8.8 0 0 0 16 28.5a8.8 8.8 0 0 0 8.8-8.8C24.8 12.9 17.6 7.2 16 3.5Z"/><path d="M11.5 20.5c.3 2 1.8 3.3 3.8 3.6"/></svg>
+        </span>
+        <span class="brand-copy"><strong>Expiry<span>Alert</span></strong><small>SMART EXPIRY TRACKER</small></span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-nav="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+        <button class="nav-item" data-nav="products"><span class="nav-icon">▦</span>All Products <span class="nav-count" id="navProductCount">0</span></button>
+        <button class="nav-item" data-nav="expiring"><span class="nav-icon">◷</span>Expiring Soon <span class="nav-dot" id="navExpiringDot"></span></button>
+        <button class="nav-item" data-nav="expired"><span class="nav-icon">◉</span>Expired Products</button>
+        <button class="nav-item" data-nav="notifications"><span class="nav-icon">♧</span>Notifications <span class="nav-count unread-count" id="navUnreadCount">0</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <div class="tip-icon">✳</div>
+          <strong>A little reminder</strong>
+          <p>Use products nearing expiry first to help reduce household waste.</p>
+        </div>
+        <button class="nav-item settings-link" data-nav="settings"><span class="nav-icon">⚙</span>Settings</button>
+        <div class="profile">
+          <div class="avatar" id="profileInitials">--</div>
+          <div class="profile-copy"><strong id="profileName">My account</strong><small>Personal Workspace</small></div>
+          <button class="logout-button" id="logoutButton" type="button">Log out</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="mobile-backdrop" id="mobileBackdrop"></div>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><strong id="pageBreadcrumb">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <button class="notification-bell" data-nav="notifications" aria-label="Open notifications">♧<span id="bellDot"></span></button>
+          <div class="today-label" id="todayLabel"></div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">YOUR HOME, A LITTLE MORE ORGANIZED</p>
+              <h1>Good to see you, <span id="greetingName">there</span><span class="title-period">.</span></h1>
+              <p class="page-subtitle">Here's what's happening with your products today.</p>
+            </div>
+            <button class="button button-primary" data-action="quick-add"><span class="button-plus">＋</span> Add a product</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon icon-total">▦</span><span class="stat-caption">IN YOUR PANTRY</span></div>
+              <div class="stat-value" id="statTotal">0</div><div class="stat-label">Total products</div>
+              <div class="stat-foot"><span class="stat-foot-dot green"></span>Everything you're tracking</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon icon-safe">✓</span><span class="stat-caption">MORE THAN 7 DAYS</span></div>
+              <div class="stat-value" id="statSafe">0</div><div class="stat-label">Looking good</div>
+              <div class="stat-foot"><span class="stat-foot-dot green"></span>Plenty of time to enjoy</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon icon-soon">◷</span><span class="stat-caption">WITHIN 7 DAYS</span></div>
+              <div class="stat-value" id="statSoon">0</div><div class="stat-label">Expiring soon</div>
+              <div class="stat-foot"><span class="stat-foot-dot amber"></span>Worth using in the next few days</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon icon-expired">!</span><span class="stat-caption">PAST THEIR DATE</span></div>
+              <div class="stat-value" id="statExpired">0</div><div class="stat-label">Expired products</div>
+              <div class="stat-foot"><span class="stat-foot-dot red"></span>Check these when you can</div>
+            </article>
+          </div>
+
+          <div id="dashboardUrgent"></div>
+          <div class="dashboard-grid">
+            <section class="panel recent-panel">
+              <div class="panel-heading">
+                <div><h2>Recently added</h2><p>Your latest pantry updates</p></div>
+                <button class="text-button" data-nav="products">View all <span>→</span></button>
+              </div>
+              <div id="recentProducts"></div>
+            </section>
+            <section class="panel soon-panel">
+              <div class="panel-heading">
+                <div><h2>Coming up next</h2><p>Products to keep an eye on</p></div>
+                <button class="text-button" data-nav="expiring">See all <span>→</span></button>
+              </div>
+              <div id="dashboardSoon"></div>
+            </section>
+          </div>
+
+          <section class="notification-callout">
+            <div class="callout-icon">♧</div>
+            <div class="callout-copy"><strong id="notificationCalloutTitle">A gentle nudge, right on time</strong><p id="notificationCalloutText">Enable reminders to get a heads-up while ExpiryAlert is open.</p></div>
+            <button class="button button-light" data-action="notification-setup" id="notificationCalloutButton">Set up reminders <span>→</span></button>
+          </section>
+          <footer class="app-footer">ExpiryAlert <span>·</span> Never Miss an Expiry Date Again.</footer>
+        </section>
+
+        <section class="page" id="page-products">
+          <div class="page-heading-row">
+            <div><p class="eyebrow">YOUR INVENTORY</p><h1>All products<span class="title-period">.</span></h1><p class="page-subtitle">A clear view of everything you're keeping track of.</p></div>
+            <button class="button button-primary" data-action="quick-add"><span class="button-plus">＋</span> Add a product</button>
+          </div>
+          <section class="panel inventory-panel">
+            <div class="toolbar">
+              <label class="search-box"><span>⌕</span><input id="productSearch" type="search" placeholder="Search products..." autocomplete="off"></label>
+              <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+              <select id="statusFilter" aria-label="Filter by expiry status">
+                <option value="">All statuses</option><option value="safe">Safe</option><option value="soon">Expiring soon</option><option value="tomorrow">Expires tomorrow</option><option value="today">Expires today</option><option value="expired">Expired</option>
+              </select>
+              <select id="sortProducts" aria-label="Sort products">
+                <option value="expiry-asc">Expiry: soonest</option><option value="expiry-desc">Expiry: latest</option><option value="name-asc">Name: A to Z</option><option value="name-desc">Name: Z to A</option>
+              </select>
+            </div>
+            <div class="result-label" id="productResultLabel"></div>
+            <div class="product-grid" id="allProductsGrid"></div>
+          </section>
+          <footer class="app-footer">ExpiryAlert <span>·</span> Never Miss an Expiry Date Again.</footer>
+        </section>
+
+        <section class="page" id="page-expiring">
+          <div class="page-heading-row">
+            <div><p class="eyebrow">A HEADS-UP FOR WHAT'S NEXT</p><h1>Expiring soon<span class="title-period">.</span></h1><p class="page-subtitle">Products with an expiry date in the next 7 days, including today.</p></div>
+            <div class="heading-total"><strong id="expiringTotal">0</strong><span>products to use soon</span></div>
+          </div>
+          <div id="expiringUrgent"></div>
+          <div class="product-grid" id="expiringProducts"></div>
+          <footer class="app-footer">ExpiryAlert <span>·</span> A little planning goes a long way.</footer>
+        </section>
+
+        <section class="page" id="page-expired">
+          <div class="page-heading-row">
+            <div><p class="eyebrow">TIME FOR A QUICK CHECK</p><h1>Expired products<span class="title-period">.</span></h1><p class="page-subtitle">Review these items and mark anything you've already disposed of.</p></div>
+            <div class="heading-total expired-total"><strong id="expiredTotal">0</strong><span>past expiry date</span></div>
+          </div>
+          <div class="product-grid" id="expiredProducts"></div>
+          <footer class="app-footer">ExpiryAlert <span>·</span> Keep your list fresh and up to date.</footer>
+        </section>
+
+        <section class="page" id="page-notifications">
+          <div class="page-heading-row">
+            <div><p class="eyebrow">YOUR REMINDER HISTORY</p><h1>Notifications<span class="title-period">.</span></h1><p class="page-subtitle">Every expiry reminder, gathered in one place.</p></div>
+            <button class="button button-outline" id="markAllReadButton">Mark all as read</button>
+          </div>
+          <section class="panel notification-list-panel">
+            <div class="notification-list-heading"><span id="notificationListSummary">0 reminders</span><button class="text-button danger-text" id="clearNotificationsButton">Clear history</button></div>
+            <div id="notificationList"></div>
+          </section>
+          <footer class="app-footer">ExpiryAlert <span>·</span> Never Miss an Expiry Date Again.</footer>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading-row">
+            <div><p class="eyebrow">MAKE IT WORK FOR YOU</p><h1>Settings<span class="title-period">.</span></h1><p class="page-subtitle">Choose how and when ExpiryAlert keeps you in the loop.</p></div>
+          </div>
+          <div class="settings-layout">
+            <div class="settings-main">
+              <section class="panel settings-panel">
+                <div class="settings-section-title"><span class="settings-section-icon">♧</span><div><h2>Expiry reminders</h2><p>Browser and in-app reminders for products nearing expiry.</p></div></div>
+                <div class="setting-row"><div><strong>Enable reminders</strong><p>Get a reminder once a day for each product 7–1 days before expiry.</p></div><label class="switch"><input type="checkbox" id="notificationsToggle"><span class="slider"></span></label></div>
+                <div class="permission-line"><span class="permission-indicator" id="permissionIndicator"></span><span>Browser permission</span><strong id="permissionStatus">Not requested</strong><button class="text-button" id="permissionButton">Request permission</button></div>
+                <div class="setting-row"><div><strong>Alarm sound</strong><p>Play an alarm only when a product expires tomorrow.</p></div><label class="switch"><input type="checkbox" id="alarmToggle"><span class="slider"></span></label></div>
+                <div class="test-alarm-row"><span class="sound-wave">♫</span><span>Try the alarm to check your volume.</span><button class="button button-outline button-small" id="testAlarmButton">Test alarm</button></div>
+                <div class="limitation-note"><span>i</span><p><strong>A note about reminders</strong>ExpiryAlert checks for reminders while this website is open in an active browser tab. It cannot run scheduled reminders after the browser or website is closed. Keep this page open to receive timely alerts.</p></div>
+              </section>
+              <section class="panel settings-panel data-panel">
+                <div class="settings-section-title"><span class="settings-section-icon data-icon">▦</span><div><h2>Your data</h2><p>Your information stays in this browser using LocalStorage.</p></div></div>
+                <div class="data-action-row"><div><strong>Try the demo</strong><p>Add a few sample products to explore the dashboard and reminders.</p></div><button class="button button-outline button-small" id="loadDemoButton">Add demo data</button></div>
+                <div class="data-action-row"><div><strong>Remove demo products</strong><p>Remove only sample items added by the demo.</p></div><button class="button button-outline button-small" id="removeDemoButton">Remove demo data</button></div>
+                <div class="data-action-row destructive-row"><div><strong>Clear all product data</strong><p>Permanently remove every product and reminder record.</p></div><button class="button button-danger button-small" id="clearProductsButton">Clear all data</button></div>
+                <div class="data-action-row destructive-row"><div><strong>Clear notification history</strong><p>Delete all saved in-app notification messages.</p></div><button class="button button-danger button-small" id="settingsClearNotificationsButton">Clear history</button></div>
+              </section>
+            </div>
+            <aside class="settings-aside">
+              <div class="settings-brand-card"><div class="brand-mark small-mark"><svg viewBox="0 0 32 32"><path d="M16 3.5c-1.6 3.7-8.8 9.4-8.8 16.2A8.8 8.8 0 0 0 16 28.5a8.8 8.8 0 0 0 8.8-8.8C24.8 12.9 17.6 7.2 16 3.5Z"/><path d="M11.5 20.5c.3 2 1.8 3.3 3.8 3.6"/></svg></div><h3>Your pantry, in good hands.</h3><p>ExpiryAlert stores your products only in this browser. Clearing site data or switching browsers may remove your list.</p></div>
+              <div class="privacy-note"><span>✓</span><p><strong>Private by design</strong><br>Your product data never leaves this device.</p></div>
+            </aside>
+          </div>
+          <footer class="app-footer">ExpiryAlert <span>·</span> Never Miss an Expiry Date Again.</footer>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="product-dialog" id="productDialog">
+    <form id="productForm" novalidate>
+      <div class="dialog-header"><div><p class="eyebrow" id="formEyebrow">ADD TO YOUR INVENTORY</p><h2 id="formTitle">Add a product</h2></div><button type="button" class="dialog-close" id="closeDialogButton" aria-label="Close dialog">×</button></div>
+      <input type="hidden" id="productId">
+      <div class="form-grid">
+        <label class="form-field full-field">Product name <span class="required">*</span><input id="productName" name="name" type="text" maxlength="80" placeholder="e.g. Greek yogurt" required><small class="field-error" id="nameError"></small></label>
+        <label class="form-field">Category <span class="required">*</span><select id="productCategory" name="category" required><option value="">Choose a category</option></select><small class="field-error" id="categoryError"></small></label>
+        <label class="form-field">Quantity <span class="required">*</span><div class="quantity-input"><input id="productQuantity" name="quantity" type="number" min="0.01" step="any" placeholder="1" required><select id="productUnit" name="unit" aria-label="Quantity unit"><option>item(s)</option><option>kg</option><option>g</option><option>L</option><option>mL</option><option>pack(s)</option><option>bottle(s)</option><option>box(es)</option></select></div><small class="field-error" id="quantityError"></small></label>
+        <label class="form-field">Purchase date <span class="required">*</span><input id="purchaseDate" name="purchaseDate" type="date" required><small class="field-error" id="purchaseDateError"></small></label>
+        <label class="form-field">Expiry date <span class="required">*</span><input id="expiryDate" name="expiryDate" type="date" required><small class="field-error" id="expiryDateError"></small></label>
+        <div class="form-field full-field"><span class="field-label">Product image <span class="optional">(optional)</span></span><label class="image-upload" for="productImage"><span class="upload-icon">↑</span><span id="imageUploadText">Choose an image from your device</span><input id="productImage" type="file" accept="image/*"></label><div class="image-preview-wrap" id="imagePreviewWrap"></div><small class="field-error" id="imageError"></small></div>
+      </div>
+      <div class="dialog-footer"><span class="required-hint"><span class="required">*</span> Required fields</span><div><button type="button" class="button button-outline" id="cancelDialogButton">Cancel</button><button type="submit" class="button button-primary" id="saveProductButton">Save product</button></div></div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
